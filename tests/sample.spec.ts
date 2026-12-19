@@ -9,5 +9,6 @@ test.describe("login case", ()=>{
         await expect(page.getByPlaceholder("name")).toContainText('jaga');
         //Changes in the code - code changes from prB
         //Changes in the code - Code changes from PR-A
+        //Pull practice change..
     })
 })
