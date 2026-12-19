@@ -7,5 +7,6 @@ test.describe("login case", ()=>{
         await page.goto('https::goole');
         await page.getByRole("checkbox", {name:"terms"}).click();
         await expect(page.getByPlaceholder("name")).toContainText('jaga');
+        //Changes in the code
     })
 })
