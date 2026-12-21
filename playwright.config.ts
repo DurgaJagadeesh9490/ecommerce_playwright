@@ -9,8 +9,12 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [['list'], ['html', { open: 'never' }]],
 
+  // Runs once before all tests: logs in and saves the session to env.authFile
+  globalSetup: './global-setup.ts',
+
   use: {
     baseURL: env.baseUrl,
+    storageState: env.authFile,        // every test starts logged in with the saved session
     testIdAttribute: 'data-test',      // Sauce Demo marks elements with data-test="..."
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

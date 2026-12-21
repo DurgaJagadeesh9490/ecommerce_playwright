@@ -1,10 +1,9 @@
 import { test as base } from '@playwright/test';
 import { LoginPage, InventoryPage, CartPage, CheckoutPage } from '../pages';
-import { users } from '../data/users';
 
 type Pages = {
   loginPage: LoginPage;
-  inventoryPage: InventoryPage;   // logged in and on the Products page
+  inventoryPage: InventoryPage;   // on the Products page (already logged in via auth.setup.ts)
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
 };
@@ -16,9 +15,9 @@ export const test = base.extend<Pages>({
     await use(loginPage);
   },
 
-  inventoryPage: async ({ loginPage, page }, use) => {
-    await loginPage.login(users.standard.username, users.standard.password);
+  inventoryPage: async ({ page }, use) => {
     const inventory = new InventoryPage(page);
+    await inventory.goto();          // no login form: the saved session is reused
     await inventory.expectLoaded();
     await use(inventory);
   },
