@@ -19,7 +19,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure',
-    headless: false
+    headless: !!process.env.CI //That means headless on GitHub, with a visible browser on your PC.
   },
 
   projects: [
