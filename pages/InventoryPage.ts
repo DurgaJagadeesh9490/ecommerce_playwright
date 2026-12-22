@@ -25,7 +25,7 @@ export class InventoryPage extends BasePage {
   async sortBy(option: 'az' | 'za' | 'lohi' | 'hilo') { await this.sortDropdown.selectOption(option); }
 
   async expectLoaded() {
-    await this.expectTitle('Products as');
+    await this.expectTitle('Products');
     await expect(this.items.first()).toBeVisible();
   }
 
